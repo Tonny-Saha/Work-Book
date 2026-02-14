@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+    position:relative;
+    background:linear-gradient(-45deg,#ffd6e8,#ffe6f0,#ffc2d1,#ffb3c6);
+    background-size:400% 400%;
+    animation: gradientBG 8s ease infinite;
+}
+
+/* 🌸 Soft glowing animated background */
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    text-align:center;
+    z-index:2;
+}
+
+h1{
+    font-size:clamp(35px, 6vw, 80px);
+    color:#7e0636;
+}
+
+/* Buttons */
+.btn-group{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+button{
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes-btn{
+    background:#ff4d88;
+    color:white;
+}
+
+.yes-btn:hover{
+    transform:scale(1.1);
+}
+
+.no-btn{
+    background:#555;
+    color:white;
+    position:relative;
+}
+
+/* 💖 Floating hearts */
+.heart{
+    position:absolute;
+    bottom:-50px;
+    font-size:20px;
+    animation: floatUp linear infinite;
+    opacity:0.7;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:0.8;
+    }
+    100%{
+        transform:translateY(-110vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+/* Love Message */
+#loveMessage{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    z-index:2;
+}
+
+#loveMessage img{
+    width:min(280px, 80vw);
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainContent">
+    <h1>Will you be <br> My valentine? 💖</h1>
+
+    <div class="btn-group">
+        <button class="yes-btn" onclick="showLove()">Yes ❤️</button>
+        <button class="no-btn" id="noBtn">No 💔</button>
+    </div>
+</div>
+
+<div id="loveMessage">
+    <h1>See you soon ❤️</h1>
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+</div>
+
+<!-- 🎵 Romantic Music -->
+<audio id="loveMusic" loop>
+    <source src="https://www.orangefreesounds.com/wp-content/uploads/2015/01/Soft-piano-music.mp3" type="audio/mp3">
+</audio>
+
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const music = document.getElementById("loveMusic");
+
+/* 😆 No button runs away */
+noBtn.addEventListener("mouseover", function () {
+    noBtn.style.position = "fixed";
+
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* 💖 Show Love Screen */
+function showLove(){
+    document.getElementById("mainContent").style.display="none";
+    document.getElementById("loveMessage").style.display="flex";
+    music.play();
+}
+
+/* 💖 Generate floating hearts */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
